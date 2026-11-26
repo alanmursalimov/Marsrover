@@ -12,13 +12,26 @@ Start menu options:
     kal   - calibrate a servo (find min_us / max_us)
 
 Hardware:
-    <Timo mach du das>
+    1 Raspberry Pi
+    1 Grove Pi & 1 I2C-Hub
+    3 Ultrasonic sensors
+    2 Light sensors
+    3 infrared temperature sensors
+    4 DC motors & 2 DC motor drivers
+    1 Servo motor & 1 Servo motor driver
+
+    1 3D-printed solar panel
+    1 3D-printed rover chassis (with 6 wheels)
+    3 batteries (1 for the Raspberry Pi and servo motor, 2 for the DC motors)
+
+
 
 External code:
-    rover.py - motor/servo library, written by Claude (AI)
-    grovepi  - Dexter Industries GrovePi library
+    rover.py: motor/servo library, written by Claude (AI)
+    grovepi: Dexter Industries GrovePi library
+    time: Python time library
 
-Authors: Alan Mursalimov, Christian Scanzoni, Timo Möckli
+Authors: Alan Mursalimov, Timo Möckli
 Date:    17.12.2026
 '''
 
