@@ -51,8 +51,7 @@ left_USS = 6 #left
 right_light_sensor = 0 #right
 left_light_sensor = 2 #left
 
-auto_button = 4
-pinMode(auto_button, 4)
+start_stop_button = 7
 
 #Servo connections. Servo motors connected on channels which are on the driver. 
 #The driver is connected to the 0x7F address on the I2C-Hub. 
@@ -153,5 +152,7 @@ def heat_seaker():
 
 
 
-
-start_menu()
+if start_stop_button == True:
+    start_menu()
+else:
+    pass
