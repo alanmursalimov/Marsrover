@@ -62,19 +62,22 @@ solar_panel_servo = rover.servo(channel=0, address=0x7F, min_us=2225, max_us=480
 servo2 = rover.servo(channel=1, address=0x7F, min_us=2100, max_us=480)
 
 
-def button_start():
-    while digitalRead(start_stop_button) == 0: #wait until pressed
-        print("NO")
-        sleep(0.05)
-    while digitalRead(start_stop_button) == 1: #wait until released
-        print("YES")
-        sleep(0.05)
-    while digitalRead(start_stop_button) == 0: #drive until pressed again
-        drive()
-        solar_panel_turning()
-    rover.stop()
-    while digitalRead(start_stop_button) == 1: #wait until released
-        sleep(0.05)
+def button_start(option):
+    if digitalRead(start_stop_button) == 1:
+        option == "auto"
+
+    # while digitalRead(start_stop_button) == 0: #wait until pressed
+    #     print("NO")
+    #     sleep(0.05)
+    # while digitalRead(start_stop_button) == 1: #wait until released
+    #     print("YES")
+    #     sleep(0.05)
+    # while digitalRead(start_stop_button) == 0: #drive until pressed again
+    #     drive()
+    #     solar_panel_turning()
+    # rover.stop()
+    # while digitalRead(start_stop_button) == 1: #wait until released
+    #     sleep(0.05)
 
 def start_menu():
     '''
@@ -86,9 +89,9 @@ def start_menu():
     kal:  calibrate a servo (find min_us / max_us)
     '''
     try:
-        button_start()
         #Programm asks what you want to do and you type the option in there
         option = input("auto/wasd/test/kal: ") 
+        button_start(option)
         if option == "auto": #auto drive
             while True:
                 drive() #function for driving around and avoiding the obstacles
