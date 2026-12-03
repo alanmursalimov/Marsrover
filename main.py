@@ -86,6 +86,7 @@ def start_menu():
     kal:  calibrate a servo (find min_us / max_us)
     '''
     try:
+        button_start()
         #Programm asks what you want to do and you type the option in there
         option = input("auto/wasd/test/kal: ") 
         if option == "auto": #auto drive
@@ -167,7 +168,7 @@ def heat_seaker():
     pass
 
 
-button_start()
+
 start_menu()
 
 
