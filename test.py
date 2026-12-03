@@ -2,6 +2,7 @@ from grovepi import * #GrovePi library
 
 USS = 8
 
-distance = ultrasonicRead(USS)
+while True:
+    distance = ultrasonicRead(USS)
 
-print(distance)
+    print(distance)
