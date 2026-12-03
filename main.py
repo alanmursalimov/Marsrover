@@ -108,10 +108,10 @@ def drive():
         turn(distance_right_USS, distance_left_USS) #run function turn
     ##another part which also makes use of the side ultrasonicsensors. Makes the rover "smarter"##
     #if the distance from the right/left side is under 20 it should turn to the opposing side
-    elif distance_right_USS < 40: #40 because it's going in a diagonal (sin(15°))
-         rover.turn_left(100, seconds=0.1) #turns left for 0.1 seconds at full speed. Function from Claude's library
-    elif distance_left_USS < 40:
-         rover.turn_right(100, seconds=0.1)
+    elif distance_right_USS < 30: #40 because it's going in a diagonal (sin(15°))
+         rover.turn_left(100, seconds=0.3) #turns left for 0.1 seconds at full speed. Function from Claude's library
+    elif distance_left_USS < 30:
+         rover.turn_right(100, seconds=0.3)
     else:
         rover.forward(50) #or drive forward at 50% of max_speed. From Claude's library
     
