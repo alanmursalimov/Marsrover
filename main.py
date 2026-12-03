@@ -44,7 +44,7 @@ rover = Rover(
 
 ##digital ports of the Ultrasonic sensors##
 middle_USS = 2 #middle
-right_USS = 8 #right
+right_USS = 4 #right
 left_USS = 6 #left
 
 ##analog ports of the light sensors##
@@ -73,7 +73,6 @@ def start_menu():
     try:
         #Programm asks what you want to do and you type the option in there
         option = input("auto/wasd/test/kal: ") 
-        option = "auto"
         if option == "auto": #auto drive
             while True:
                 drive() #function for driving around and avoiding the obstacles

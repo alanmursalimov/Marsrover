@@ -48,7 +48,9 @@
     ATmega8 I2C firmware hangs. Test: press the button with the servos unplugged – do the drivers still crash?
     Ideas: separate servo supply without auto-off (e.g. 4×AA), big electrolytic capacitor across servo Power In.
     2026-11-14: new powerbank without auto-off in use – servos still don't work; symptom/error message not recorded yet.
-11. **One ultrasonic sensor always reads 0 (2026-12-03).** Which port is not recorded yet (test.py reads D8).
+11. **One ultrasonic sensor always reads 0 (2026-12-03).** Alan: it is the D8 sensor (right one). Sensor vs. cable vs. port not known yet.
     In main.py a constant 0 on the right sensor makes `distance_right_USS < 40` always true → rover keeps turning left.
     0 from the GrovePi firmware usually means no echo pulse (wrong port, cable, or faulty sensor) – swap test pending.
-    test.py also printed nothing – how it was started is not recorded yet.
+    test.py printed nothing: the autopull service only runs main.py (`MAIN="main.py"` in ~/autopull.sh), so test.py never runs there.
+    2026-12-03 09:28: service active, Pi on newest commit (17afb1f), but main.py crashes at start every time:
+    "Motortreiber auf Adresse 0x0e antwortet nicht". `i2cdetect -y -a 1` very slow, nothing found in 0x00–0x12 within 20 s → I2C bus hung again (see #9).
