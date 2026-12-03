@@ -62,9 +62,11 @@ solar_panel_servo = rover.servo(channel=0, address=0x7F, min_us=2225, max_us=480
 servo2 = rover.servo(channel=1, address=0x7F, min_us=2100, max_us=480)
 
 
-def button_start(option):
+def button_start():
     if digitalRead(start_stop_button) == 1:
-        option == "auto"
+        return "auto"
+    elif digitalRead(start_stop_button) == 0:
+        return "stop"
 
     # while digitalRead(start_stop_button) == 0: #wait until pressed
     #     print("NO")
@@ -90,12 +92,13 @@ def start_menu():
     '''
     try:
         #Programm asks what you want to do and you type the option in there
-        option = input("auto/wasd/test/kal: ") 
-        button_start(option)
-        if option == "auto": #auto drive
+        option = input("wasd/test/kal: ") 
+        if button_start == "auto": #auto drive
             while True:
                 drive() #function for driving around and avoiding the obstacles
                 solar_panel_turning() #turning the solar panel to the brighter side
+        elif button_start == "stop":
+            rover.stop()
                 
         elif option == "test":#Test block for testing servos
             while True:
@@ -107,6 +110,7 @@ def start_menu():
 
         elif option == "wasd": #Control the rover with WASD
             rover.wasd(speed=100) #Claude's Code for driving around with WASD
+        
 
     except KeyboardInterrupt:
         pass
