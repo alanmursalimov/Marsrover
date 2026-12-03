@@ -93,11 +93,11 @@ def start_menu():
     try:
         #Programm asks what you want to do and you type the option in there
         option = input("wasd/test/kal: ") 
-        if button_start == "auto": #auto drive
+        if button_start() == "auto": #auto drive
             while True:
                 drive() #function for driving around and avoiding the obstacles
                 solar_panel_turning() #turning the solar panel to the brighter side
-        elif button_start == "stop":
+        elif button_start() == "stop":
             rover.stop()
                 
         elif option == "test":#Test block for testing servos
