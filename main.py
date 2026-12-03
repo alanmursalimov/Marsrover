@@ -166,7 +166,8 @@ def solar_panel_turning():
 def heat_seaker():
     pass
 
+
+button_start()
 start_menu()
-while True:
-    button_start()
+
 
