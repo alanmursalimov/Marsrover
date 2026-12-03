@@ -1,8 +1,8 @@
-from grovepi import * #GrovePi library
+from grovepi import ultrasonicRead
+from time import sleep
 
-USS = 8
+
 
 while True:
-    distance = ultrasonicRead(USS)
-
-    print(distance)
+    print("D2:", ultrasonicRead(2), " D6:", ultrasonicRead(6), " D8:", ultrasonicRead(8), flush=True)
+    sleep(0.2)
