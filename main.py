@@ -52,6 +52,7 @@ right_light_sensor = 0 #right
 left_light_sensor = 2 #left
 
 start_stop_button = 7
+pinMode(start_stop_button, "INPUT")
 
 #Servo connections. Servo motors connected on channels which are on the driver. 
 #The driver is connected to the 0x7F address on the I2C-Hub. 
@@ -59,6 +60,14 @@ start_stop_button = 7
 #The command .servo is from Claude's library
 solar_panel_servo = rover.servo(channel=0, address=0x7F, min_us=2225, max_us=480)
 servo2 = rover.servo(channel=1, address=0x7F, min_us=2100, max_us=480)
+
+
+def button_start():
+    while digitalRead(start_stop_button) == 0:
+        rover.stop()
+    while digitalRead(start_stop_button) == 1:
+        drive()
+        solar_panel_turning()
 
 def start_menu():
     '''
@@ -152,7 +161,5 @@ def heat_seaker():
 
 
 
-if start_stop_button == True:
-    start_menu()
-else:
-    pass
+button_start()
+start_menu()
