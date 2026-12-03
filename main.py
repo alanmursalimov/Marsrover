@@ -64,8 +64,10 @@ servo2 = rover.servo(channel=1, address=0x7F, min_us=2100, max_us=480)
 
 def button_start():
     while digitalRead(start_stop_button) == 0: #wait until pressed
+        print("NO")
         sleep(0.05)
     while digitalRead(start_stop_button) == 1: #wait until released
+        print("YES")
         sleep(0.05)
     while digitalRead(start_stop_button) == 0: #drive until pressed again
         drive()
