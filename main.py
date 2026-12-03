@@ -5,12 +5,6 @@ Controls the class Marsrover (KSK). The rover drives on its own and avoids
 obstacles with 3 ultrasonic sensors. A servo turns the solar panel towards
 the brighter side, measured with 2 light sensors.
 
-Start menu options:
-    auto  - drive automatically, avoid obstacles, turn the solar panel
-    wasd  - drive manually with the keyboard (W/A/S/D, space = stop, Q = quit)
-    test  - type an angle to test the solar panel servo
-    kal   - calibrate a servo (find min_us / max_us)
-
 Hardware:
     1 Raspberry Pi
     1 Grove Pi & 1 I2C-Hub
@@ -57,20 +51,8 @@ left_USS = 6 #left
 right_light_sensor = 0 #right
 left_light_sensor = 2 #left
 
-#####################################################################################################################
-#UNUSED CODE. USE IT LATER OR DELETE!
-#####################################################################################################################
-#rear left motor connected to the DC-Motor-Driver with the I2C-Address 0x0F at connection J1
-back_left = rover.motor(0x0F, "J1")
-#rear right motor connected to the DC-Motor-Driver with the I2C-Address 0x0E at connection J1. 
-#Plus it's inversed so it spins into the right direction
-back_right = rover.motor(0x0E, "J1", invert=True) 
-#front left motor connected to the DC-Motor-Driver with the I2C-Address 0x0F at connection J5
-front_left = rover.motor(0x0F, "J5")
-#front right motor connected to the DC-Motor-Driver with the I2C-Address 0x0E at connection J5. 
-#Plus it's inversed so it spins into the right direction
-front_right = rover.motor(0x0E, "J5", invert=True)
-#####################################################################################################################
+auto_button = 4
+pinMode(auto_button, 4)
 
 #Servo connections. Servo motors connected on channels which are on the driver. 
 #The driver is connected to the 0x7F address on the I2C-Hub. 
@@ -82,24 +64,31 @@ servo2 = rover.servo(channel=1, address=0x7F, min_us=2100, max_us=480)
 def start_menu():
     '''
     Small start screen for options. Made so that the rover doesn't run away while testing.
+    Start menu options:
+    auto: drive automatically, avoid obstacles, turn the solar panel
+    wasd: drive manually with the keyboard (W/A/S/D, space = stop, Q = quit)
+    test: type an angle to test the solar panel servo
+    kal:  calibrate a servo (find min_us / max_us)
     '''
     try:
-        option = input("auto/wasd/test/kal: ")
-        if option == "auto":
+        #Programm asks what you want to do and you type the option in there
+        option = input("auto/wasd/test/kal: ") 
+        option = "auto"
+        if option == "auto": #auto drive
             while True:
-                drive()
-                solar_panel_turning()
+                drive() #function for driving around and avoiding the obstacles
+                solar_panel_turning() #turning the solar panel to the brighter side
                 
         elif option == "test":#Test block for testing servos
             while True:
                 angle = int(input("Winkel: "))#the typed angle
-                solar_panel_servo.angle(angle) #command for setting the angle. The servo knows where it is
+                solar_panel_servo.angle(angle) #command for setting the angle. The servo knows where it is. Made by Claude
 
         elif option == "kal": #calibration option
             servo2.calibrate() #calibration command from Claudes library
 
-        elif option == "wasd":
-            rover.wasd(speed=100)
+        elif option == "wasd": #Control the rover with WASD
+            rover.wasd(speed=100) #Claude's Code for driving around with WASD
 
     except KeyboardInterrupt:
         pass
@@ -115,32 +104,35 @@ def drive():
     distance_right_USS = ultrasonicRead(right_USS)
     sleep(0.03)
     distance_left_USS = ultrasonicRead(left_USS)
-        
-    if distance_middle_USS <= 25: #if the distance is under 25cm
-        turn(distance_right_USS, distance_left_USS) #run function
-        print(distance_middle_USS)
+
+    if distance_middle_USS <= 30: #if the distance is under 30cm
+        turn(distance_right_USS, distance_left_USS) #run function turn
+    ##another part which also makes use of the side ultrasonicsensors. Makes the rover "smarter"##
+    #if the distance from the right/left side is under 20 it should turn to the opposing side
+    elif distance_right_USS < 40: #40 because it's going in a diagonal (sin(15°))
+         rover.turn_left(100, seconds=0.1) #turns left for 0.1 seconds at full speed. Function from Claude's library
+    elif distance_left_USS < 40:
+         rover.turn_right(100, seconds=0.1)
     else:
         rover.forward(50) #or drive forward at 50% of max_speed. From Claude's library
+    
 
+    print(f"right:{distance_right_USS}")
+    print(f"left:{distance_left_USS}")
+    
 def turn(distance_right_USS, distance_left_USS):
     '''
     Function for turning the rover to the more open side so it avoids obstacles
     '''
-    rover.stop()
+    rover.stop() #fuction made by Claude to make the motors stop turning
     sleep(1)
     ##part for deciding which way to turn##
     if distance_right_USS > distance_left_USS: #If the right side is more open to the rover
+        rover.turn_right(100, seconds=1) #turns right at 100% speed for 1s
+    else: #if the left side is more open to the rover
         rover.turn_left(100, seconds=1) #turns left at 100% speed for 1s
-    elif distance_right_USS < distance_left_USS: #if the left side is more open to the rover
-        rover.turn_right(100, seconds=1) #turns right at 100% for 1s
 
-    ##another part which also makes use of the side ultrasonicsensors. Makes the rover "smarter"##
-    #if the distance from the right/left side is under 20 it should turn to the opposing side
-    if distance_right_USS < 20:
-         rover.turn_left(100, seconds=0.1) #turns left for 0.1 seconds at full speed. Function from Claude's library
-    elif distance_left_USS < 20:
-         rover.turn_right(100, seconds=0.1)
-
+    
 
 def solar_panel_turning():
     '''
@@ -156,6 +148,9 @@ def solar_panel_turning():
         solar_panel_servo.angle(180) #Claude's code from the library. Controls the servo and spins it to a desired angle
     elif value_left_light_sensor < value_right_light_sensor:
         solar_panel_servo.angle(0)
+
+def heat_seaker():
+    pass
 
 
 
