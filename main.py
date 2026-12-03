@@ -92,15 +92,16 @@ def start_menu():
     '''
     try:
         #Programm asks what you want to do and you type the option in there
-        option = input("wasd/test/kal: ") 
+        
         if button_start() == "auto": #auto drive
             while True:
                 drive() #function for driving around and avoiding the obstacles
                 solar_panel_turning() #turning the solar panel to the brighter side
         elif button_start() == "stop":
             rover.stop()
-                
-        elif option == "test":#Test block for testing servos
+
+        option = input("wasd/test/kal: ")       
+        if option == "test":#Test block for testing servos
             while True:
                 angle = int(input("Winkel: "))#the typed angle
                 solar_panel_servo.angle(angle) #command for setting the angle. The servo knows where it is. Made by Claude
