@@ -36,7 +36,7 @@
   - Added 2026-11-12 (tested only with a fake bus): `rover.servo(..., hub_port="auto")` – the PWM board hangs on the
     TCA9548A hub (0x70); "auto" searches hub ports 0–7 for the address and prints the port found. `hub_port=3` fixes it,
     `hub_port=None` = no hub. The hub port is selected before every servo write.
-  - Hub auto-search confirmed on the Pi 2026-11-12: PWM board found on **hub port 5**.
+  - Hub auto-search: PWM board found on hub port 5 (2026-11-12), on **hub port 3** (2026-12-03).
   - `servotest.py` and `motortest.py` were removed by Alan (commit 4df6b57).
   - Added 2026-11-12 (tested only with a fake bus): `servo.pulse(us)` (500–2500 µs) and `servo.calibrate()`
     (type µs values 500–2500 interactively, Enter = done; Alan's choice 2026-11-12 – `angle()` stays in degrees) to find `min_us`/`max_us` per servo.
@@ -58,4 +58,7 @@
   then `start_menu()` asks `auto/wasd/test/kal` via `input()`. auto = obstacle avoidance with 3 ultrasonic
   sensors (D2 middle, **D4 right** (moved from D8), D6 left); test = type servo angles; kal = calibrate servo2; wasd = `rover.wasd(speed=100)`.
   Motors: left 0x0F (J1, J5), right 0x0E (inverted). Servos on PWM channels 0 (solar panel) and 1.
-  Known issue (2026-12-03): `button_start()` only drives while the button is held down; afterwards `input()` crashes under the service (no keyboard).
+  As of commit 6b51853: `button_start()` waits for a press + release, drives until the next press, then `start_menu()` still runs (`input()` → crashes under the service).
+- 2026-12-03: the Pi's git repo was corrupt (3 empty object files) → autopull silently stayed on an old commit (04edc2b).
+  Fixed with `find .git/objects -type f -empty -delete` + `git fetch`. Likely cause: Pi switched off while writing (estimate).
+  If the Pi runs old code again: `cd ~/Marsrover && git status` – "object file … is empty" means the same problem.
