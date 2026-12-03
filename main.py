@@ -73,6 +73,8 @@ def button_start():
         drive()
         solar_panel_turning()
     rover.stop()
+    while digitalRead(start_stop_button) == 1: #wait until released
+        sleep(0.05)
 
 def start_menu():
     '''
@@ -164,7 +166,7 @@ def solar_panel_turning():
 def heat_seaker():
     pass
 
-
-
-button_start()
 start_menu()
+while True:
+    button_start()
+
