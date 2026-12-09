@@ -91,8 +91,8 @@ def start_menu():
     kal:  calibrate a servo (find min_us / max_us)
     '''
     try:
+
         #Programm asks what you want to do and you type the option in there
-        
         if button_start() == "auto": #auto drive
             while True:
                 drive() #function for driving around and avoiding the obstacles
@@ -111,7 +111,11 @@ def start_menu():
 
         elif option == "wasd": #Control the rover with WASD
             rover.wasd(speed=100) #Claude's Code for driving around with WASD
-        
+
+
+# 1. program waits for the button for 5sek
+# 2. if the button was pressed before it only looks at the button during driving
+# 3. if the button was not pressed it shows the menu for 30sek and stops
 
     except KeyboardInterrupt:
         pass
@@ -176,7 +180,7 @@ def heat_seaker():
     pass
 
 
-
+button_start()
 start_menu()
 
 
