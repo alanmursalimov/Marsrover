@@ -91,17 +91,16 @@ def start_menu():
     kal:  calibrate a servo (find min_us / max_us)
     '''
     try:
-
+        option = input("wasd/test/kal: ")  
         #Programm asks what you want to do and you type the option in there
-        if button_start() == "auto": #auto drive
+        if option == "auto": #auto drive
             while True:
                 drive() #function for driving around and avoiding the obstacles
                 solar_panel_turning() #turning the solar panel to the brighter side
-        elif button_start() == "stop":
+        elif option == "stop":
             rover.stop()
-
-        option = input("wasd/test/kal: ")       
-        if option == "test":#Test block for testing servos
+   
+        elif option == "test":#Test block for testing servos
             while True:
                 angle = int(input("Winkel: "))#the typed angle
                 solar_panel_servo.angle(angle) #command for setting the angle. The servo knows where it is. Made by Claude
@@ -180,7 +179,13 @@ def heat_seaker():
     pass
 
 
-button_start()
-start_menu()
+#button_start()
+#start_menu()
 
 
+sleep(5)
+if digitalRead(start_stop_button) == 1:
+    drive()
+    solar_panel_turning()
+if digitalRead(start_stop_button) == 0:
+    start_menu()
