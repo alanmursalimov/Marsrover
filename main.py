@@ -120,5 +120,12 @@ def solar_panel_turning():
 def heat_seaker():
     pass
 
+button_status = 0
 
-button_start()
+if start_stop_button == 1:
+    button_status = 1
+    drive()
+    solar_panel_turning()
+else:
+    button_status = 0
+    rover.stop()
