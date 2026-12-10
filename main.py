@@ -126,8 +126,10 @@ while 3 > time()-start:
     if digitalRead(start_stop_button) == 1:
         button_status = 1
         sleep(0.05)
+        print("on")
     else:
         button_status = 0
+        print("off")
 
 while True:
     if button_status == 1:
