@@ -121,11 +121,11 @@ def heat_seaker():
     pass
 
 button_status = 0
-
-if start_stop_button == 1:
-    button_status = 1
-    drive()
-    solar_panel_turning()
-else:
-    button_status = 0
-    rover.stop()
+while True:
+    if start_stop_button == 1:
+        button_status = 1
+        drive()
+        solar_panel_turning()
+    else:
+        button_status = 0
+        rover.stop()
