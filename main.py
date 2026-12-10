@@ -124,9 +124,12 @@ button_status = 0
 while True:
     if digitalRead(start_stop_button) == 1:
         button_status = 1
-        drive()
-        solar_panel_turning()
         sleep(0.05)
     else:
         button_status = 0
-        rover.stop()
+
+    if button_status == 1:
+        drive()
+        solar_panel_turning()
+    else:
+        rover.stop
