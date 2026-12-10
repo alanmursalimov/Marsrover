@@ -126,6 +126,7 @@ while True:
         button_status = 1
         drive()
         solar_panel_turning()
+        sleep(0.05)
     else:
         button_status = 0
         rover.stop()
