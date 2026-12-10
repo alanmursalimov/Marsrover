@@ -132,4 +132,4 @@ while True:
         drive()
         solar_panel_turning()
     else:
-        rover.stop
+        rover.stop()
