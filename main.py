@@ -187,6 +187,7 @@ button_on_off = 0
 while True:
     if digitalRead(start_stop_button) == 1:
         button_on_off = 1
+        print("heeacd")
     elif digitalRead(start_stop_button) == 0:
         button_on_off = 0
 
