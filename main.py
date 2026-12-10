@@ -191,10 +191,10 @@ while time()-start < 5:
         button_on_off = 1
     sleep(0.05)
 
-    if digitalRead(start_stop_button) == 0:
+if button_on_off == 1:
+    while digitalRead(start_stop_button) == 0:
         drive()
         solar_panel_turning()
     rover.stop()
-
 else:
     start_menu()
