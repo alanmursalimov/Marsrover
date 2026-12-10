@@ -183,12 +183,13 @@ def heat_seaker():
 #start_menu()
 
 button_on_off = 0
-sleep(5)
+
 if digitalRead(start_stop_button) == 1:
     button_on_off = 1
 elif digitalRead(start_stop_button) == 0:
     button_on_off = 0
 
+sleep(5)
 if button_on_off == 1:
     drive()
     solar_panel_turning()
