@@ -121,12 +121,13 @@ def heat_seaker():
     pass
 
 button_status = 0
-
-if digitalRead(start_stop_button) == 1:
-    button_status = 1
-    sleep(0.05)
-else:
-    button_status = 0
+start = time()
+while 3 > time()-start:
+    if digitalRead(start_stop_button) == 1:
+        button_status = 1
+        sleep(0.05)
+    else:
+        button_status = 0
 
 while True:
     if button_status == 1:
