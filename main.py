@@ -33,7 +33,7 @@ Date:    17.12.2026
 ##Importing the libraries##
 from rover import Rover #Rover library made by Claude
 from grovepi import * #GrovePi library
-from time import sleep #time library
+from time import sleep, time #time library
 
 ##rover with all the ports. Used for all the motors (DC and servo). From Claude's library##
 rover = Rover(
@@ -183,17 +183,18 @@ def heat_seaker():
 #start_menu()
 
 button_on_off = 0
+start = time()
 
-while True:
+
+while time()-start < 5:
     if digitalRead(start_stop_button) == 1:
         button_on_off = 1
-        print("heeacd")
-    elif digitalRead(start_stop_button) == 0:
-        button_on_off = 0
+    sleep(0.05)
 
-    sleep(5)
-    if button_on_off == 1:
+    if digitalRead(start_stop_button) == 0:
         drive()
         solar_panel_turning()
-    elif button_on_off == 0:
-        start_menu()
+    rover.stop()
+
+else:
+    start_menu()
