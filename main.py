@@ -122,7 +122,7 @@ def heat_seaker():
 
 button_status = 0
 while True:
-    if start_stop_button == 1:
+    if digitalRead(start_stop_button) == 1:
         button_status = 1
         drive()
         solar_panel_turning()
