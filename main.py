@@ -62,64 +62,6 @@ solar_panel_servo = rover.servo(channel=0, address=0x7F, min_us=2225, max_us=480
 servo2 = rover.servo(channel=1, address=0x7F, min_us=2100, max_us=480)
 
 
-def button_start():
-    if digitalRead(start_stop_button) == 1:
-        return "auto"
-    elif digitalRead(start_stop_button) == 0:
-        return "stop"
-
-    # while digitalRead(start_stop_button) == 0: #wait until pressed
-    #     print("NO")
-    #     sleep(0.05)
-    # while digitalRead(start_stop_button) == 1: #wait until released
-    #     print("YES")
-    #     sleep(0.05)
-    # while digitalRead(start_stop_button) == 0: #drive until pressed again
-    #     drive()
-    #     solar_panel_turning()
-    # rover.stop()
-    # while digitalRead(start_stop_button) == 1: #wait until released
-    #     sleep(0.05)
-
-def start_menu():
-    '''
-    Small start screen for options. Made so that the rover doesn't run away while testing.
-    Start menu options:
-    auto: drive automatically, avoid obstacles, turn the solar panel
-    wasd: drive manually with the keyboard (W/A/S/D, space = stop, Q = quit)
-    test: type an angle to test the solar panel servo
-    kal:  calibrate a servo (find min_us / max_us)
-    '''
-    try:
-        option = input("wasd/test/kal/auto: ")  
-        #Programm asks what you want to do and you type the option in there
-        if option == "auto": #auto drive
-            while True:
-                drive() #function for driving around and avoiding the obstacles
-                solar_panel_turning() #turning the solar panel to the brighter side
-        elif option == "stop":
-            rover.stop()
-   
-        elif option == "test":#Test block for testing servos
-            while True:
-                angle = int(input("Winkel: "))#the typed angle
-                solar_panel_servo.angle(angle) #command for setting the angle. The servo knows where it is. Made by Claude
-
-        elif option == "kal": #calibration option
-            servo2.calibrate() #calibration command from Claudes library
-
-        elif option == "wasd": #Control the rover with WASD
-            rover.wasd(speed=100) #Claude's Code for driving around with WASD
-
-
-# 1. program waits for the button for 5sek
-# 2. if the button was pressed before it only looks at the button during driving
-# 3. if the button was not pressed it shows the menu for 30sek and stops
-
-    except KeyboardInterrupt:
-        pass
-
-
 def drive():
     '''
     Function for driving the rover and avoiding obstacles
@@ -179,21 +121,4 @@ def heat_seaker():
     pass
 
 
-#button_start()
-#start_menu()
-
-button_on_off = 0
-start = time()
-
-while True:
-    while time()-start < 5:
-        if digitalRead(start_stop_button) == 1:
-            button_on_off == 1
-        else:
-            button_on_off == 0
-        sleep(0.05)
-    if button_on_off == 1:
-            drive()
-            solar_panel_turning()
-    elif button_on_off == 0:
-        start_menu()
+button_start()
