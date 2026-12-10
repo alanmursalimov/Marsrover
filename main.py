@@ -91,7 +91,7 @@ def start_menu():
     kal:  calibrate a servo (find min_us / max_us)
     '''
     try:
-        option = input("wasd/test/kal: ")  
+        option = input("wasd/test/kal/auto: ")  
         #Programm asks what you want to do and you type the option in there
         if option == "auto": #auto drive
             while True:
