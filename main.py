@@ -131,6 +131,7 @@ time_difference = time() - time1
 
 while True: #loop so that it runs all the time
     if digitalRead(start_stop_button) == 1: #if the button is pressed
+            print("pressed")
             if time_difference <= 0.1: # and if the time difference is under 0.1s
                 button_status = 1 - button_status # changes the button's status each time the button is pressed
                 time1 = time() #sets the time1 variable to the passed time to measure the difference
