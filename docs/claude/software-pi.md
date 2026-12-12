@@ -5,6 +5,8 @@
 - Goal: wireless dev "server" – only a power cable, joins known Wi-Fi networks automatically.
   Wi-Fi: school network `campus-wlan`.
 - Up to 3 people work on the code.
+- Older Pi OS (Python 3.9): config file is `/boot/config.txt`, `pinctrl` missing → use `raspi-gpio get 2` (SDA) / `get 3` (SCL).
+- Reachable from Alan's Mac via `ssh kskpi1.local` (user pi, key login).
 - Always-running service (set up 2026-11-05, starts on power-up, systemd name `marsrover`):
   pulls this repo every 5 seconds and runs the code when it changes. It stops running
   programs with SIGTERM and has no keyboard.
@@ -40,6 +42,8 @@
   - `servotest.py` and `motortest.py` were removed by Alan (commit 4df6b57).
   - Added 2026-11-12 (tested only with a fake bus): `servo.pulse(us)` (500–2500 µs) and `servo.calibrate()`
     (type µs values 500–2500 interactively, Enter = done; Alan's choice 2026-11-12 – `angle()` stays in degrees) to find `min_us`/`max_us` per servo.
+  - Added 2026-12-12 (tested only with a fake bus): motor drivers and servos skip I2C writes when the value is unchanged
+    (main.py calls `stop()`/`forward()` every loop → was 4+ writes per 50 ms nonstop). Exit/crash stop always sends.
   - Speed 0–100 = % of `max_speed` (not full battery voltage).
   - `drive(left, right, seconds=None)`, `forward`, `backward`, `turn_left`, `turn_right` (tank turn on the spot),
     `stop()`, `wait(s)`, `wasd(speed=50)` (W/A/S/D, space = stop, Q = quit).

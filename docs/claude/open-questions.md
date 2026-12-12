@@ -35,7 +35,7 @@
    explain the slow scan with both plugged in. Neither confirmed yet.
    Later: board no. 4 alone (7.7 V pack) first gave a fast but empty scan (04 gone too), then after a while it was
    recognized again – cause unknown. Untested idea if it keeps happening: lower I2C speed
-   (`dtparam=i2c_arm_baudrate=50000` in `/boot/firmware/config.txt`; Pi vs. ATmega8 clock stretching – hypothesis).
+   (`dtparam=i2c_arm_baudrate=50000` in `/boot/config.txt` – this Pi uses the old path; Pi vs. ATmega8 clock stretching – hypothesis).
    Last test of the day: the BACK RIGHT motor turned and the left ones didn't, although board no. 4 is the left driver
    → check wiring (which motor is on which board/terminal) and the `rover.motor(...)` lines in main.py. Alan checks 2026-11-11.
    If confirmed, board no. 3 was probably not faulty either (same symptom) → retest it.
@@ -54,3 +54,9 @@
     test.py printed nothing: the autopull service only runs main.py (`MAIN="main.py"` in ~/autopull.sh), so test.py never runs there.
     2026-12-03 09:28: service active, Pi on newest commit (17afb1f), but main.py crashes at start every time:
     "Motortreiber auf Adresse 0x0e antwortet nicht". `i2cdetect -y -a 1` very slow, nothing found in 0x00–0x12 within 20 s → I2C bus hung again (see #9).
+    2026-12-12: i2cdetect alternates between "driver lags" (slow scan) and "every address shows up".
+    Scan 2026-12-12: all addresses 00–7f answer. Checked via SSH: SDA (GPIO2) level=0, SCL (GPIO3) level=1 → a device holds SDA low.
+    Still stuck after a Pi reboot → it's a separately powered device (motor driver / PWM board), not the Pi. Alan switched the motor drivers off and on → bus worked again (2026-12-12) → a motor driver was the one holding SDA (which of the two not known).
+    Last crash before that: OSError 121 in `forward()` → motor driver write (22:44).
+    Fix tried in rover.py: no repeated identical writes (much less bus traffic). Still to try: lower I2C speed
+    (`dtparam=i2c_arm_baudrate=20000` in `/boot/config.txt` – not set yet, default 100 kHz), check motor battery voltage and common GND. Not tested on the Pi yet.

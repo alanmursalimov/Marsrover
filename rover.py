@@ -225,6 +225,7 @@ class _Driver:
         self.bus = bus
         self.address = address
         self.speeds = [0, 0]   # aktuelles Tempo J1, J5 (-255..255)
+        self._sent = None      # zuletzt geschickt (Richtung, Tempo)
         try:
             self.bus.write_quick(address)
         except OSError:
@@ -244,12 +245,20 @@ class _Driver:
                     raise
                 time.sleep(0.05)
 
-    def set(self, m1, m2):
+    def set(self, m1, m2, force=False):
         """m1, m2: -255..255 (negativ = rueckwaerts)."""
         self.speeds = [m1, m2]
         direction = (_M1_FWD if m1 >= 0 else _M1_BWD) | (_M2_FWD if m2 >= 0 else _M2_BWD)
+        speed = [min(abs(int(m1)), 255), min(abs(int(m2)), 255)]
+        # Gleiche Werte nicht nochmal schicken: main.py ruft stop()/forward()
+        # alle 50 ms auf -> sonst dauernd I2C-Verkehr, und der langsame Chip
+        # auf dem Treiber haengt irgendwann den ganzen Bus auf.
+        if not force and self._sent == (direction, speed):
+            return
+        self._sent = None          # falls ein Schreiben scheitert: naechstes Mal neu
         self._write(_REG_DIRECTION, [direction, 0])
-        self._write(_REG_SPEED, [min(abs(int(m1)), 255), min(abs(int(m2)), 255)])
+        self._write(_REG_SPEED, speed)
+        self._sent = (direction, speed)
 
     def apply(self):
         """Gespeicherte Tempi (self.speeds) an das Board schicken."""
@@ -308,6 +317,7 @@ class _PCA9685:
         self.freq = freq
         self.hub_port = hub_port        # Port 0-7 am I2C-Hub (TCA9548A) oder None
         self.hub_address = hub_address
+        self._sent = {}                 # Kanal -> zuletzt geschickter Wert
         self._select()
         try:
             bus.write_quick(address)
@@ -333,12 +343,17 @@ class _PCA9685:
 
     def pulse(self, channel, us):
         off = round(us * 4096 * self.freq / 1_000_000)
+        if self._sent.get(channel) == off:
+            return                 # gleiche Stellung -> nichts schicken
+        self._sent.pop(channel, None)
         self._select()
         self.bus.write_i2c_block_data(self.address, 0x06 + 4 * channel,
                                       [0, 0, off & 0xFF, off >> 8])
+        self._sent[channel] = off
 
     def off(self, channel):
         # Bit "FULL OFF" setzen -> kein Signal mehr
+        self._sent.pop(channel, None)
         self._select()
         self.bus.write_i2c_block_data(self.address, 0x06 + 4 * channel, [0, 0, 0, 0x10])
 
@@ -639,6 +654,7 @@ class Rover:
 
     def _safe_stop(self):
         try:
-            self.stop()
+            for d in self._drivers:
+                d.set(0, 0, force=True)   # beim Beenden immer wirklich schicken
         except Exception:
             pass
