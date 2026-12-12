@@ -135,9 +135,9 @@ while True: #loop so that it runs all the time
             if time_difference >= 0.1: # and if the time difference is under 0.1s
                 button_status = 1 - button_status # changes the button's status each time the button is pressed
                 time1 = time() #sets the time1 variable to the passed time to measure the difference
-    if button_status == 1: #if the button's status is 1 it should drive automatically
-        drive()
-        solar_panel_turning()
-    else: #if it's something else (0) then it should stop
-        rover.stop()
+            if button_status == 1: #if the button's status is 1 it should drive automatically
+                drive()
+                solar_panel_turning()
+            else: #if it's something else (0) then it should stop
+                rover.stop()
     sleep(0.05) #small pauses so that the pi doesn't crash
