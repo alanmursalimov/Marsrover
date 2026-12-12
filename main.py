@@ -120,20 +120,23 @@ def solar_panel_turning():
 def heat_seaker():
     pass
 
-button_status = 0
-start = time()
-while 3 > time()-start:
-    if digitalRead(start_stop_button) == 1:
-        button_status = 1
-        sleep(0.05)
-        print("on")
-    else:
-        button_status = 0
-        print("off")
+# using time() we measure the difference
+# if the difference is under 0.1 between pressed and released the value of a variable changes to 1
+# if the variable is 1 the rover drives, if 0 it stops.
+# 2 variables: one changes with the button press (used to record the time difference), the other as the status
 
-while True:
-    if button_status == 1:
-        drive()
-        solar_panel_turning()
-    else:
-        rover.stop()
+button_status = 0
+time1 = 0
+time_difference = time() - time1
+
+while True: #loop so that it runs all the time
+    if digitalRead(start_stop_button) == 1: #if the button is pressed
+            if time_difference <= 0.1: # and if the time difference is under 0.1s
+                button_status = 1 - button_status # changes the button's status each time the button is pressed
+                time1 = time() #sets the time1 variable to the passed time to measure the difference
+            if button_status == 1: #if the button's status is 1 it should drive automatically
+                drive()
+                solar_panel_turning()
+            else: #if it's something else (0) then it should stop
+                rover.stop()
+    sleep(0.05) #small pauses so that the pi doesn't crash
