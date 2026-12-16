@@ -36,8 +36,6 @@ from rover import Rover #Rover library made by Claude
 from grovepi import ultrasonicRead, analogRead, digitalRead, pinMode #GrovePi library
 from time import sleep, time #time library
 
-
-
 ##digital ports of the Ultrasonic sensors##
 middle_USS = 2 #middle
 right_USS = 4 #right
@@ -75,12 +73,12 @@ def main():
     ##Code to make the button start and stop the autonomous driving of the rover##
     ##The hint from Claude was to use time difference##
     while True: #loop so that it runs all the time
-        time_difference = time() - last_press_time #saves the time of this switch
+        time_difference = time() - last_press_time 
         if digitalRead(start_stop_button) == 1: #if the button is pressed
             print("pressed")
             if time_difference >= 0.1: # and if the time difference is over 0.1s
                 button_status = 1 - button_status # changes the button's status each time the button is pressed
-                last_press_time = time() #sets the time_difference variable to the current time to measure the difference
+                last_press_time = time() #saves the time of this switch
         
         if button_status == 1: #if the button's status is 1 it should drive automatically
             try:
