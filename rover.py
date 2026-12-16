@@ -282,29 +282,40 @@ def _parse_terminal(t):
     raise ValueError(f"Klemme {t!r} gibt es nicht. Erlaubt: \"J1\" oder \"J5\".")
 
 
+#Ein class ist ein Bauplan, der Daten und die dazugehörigen Funktionen zusammenfasst
+#man erstellt aus ihm Objekte, die alle gleich aufgebaut sind, aber verschiedene Werte haben
 class Motor:
     """Ein einzelner Motor (Treiber-Adresse + Klemme). Erstellen mit rover.motor(...)."""
-
-    def __init__(self, rover, driver, channel, invert):
-        self._rover = rover
-        self._driver = driver
-        self._channel = channel
-        self.invert = invert
-        self.address = driver.address
-        self.terminal = ("J1", "J5")[channel]
+    #Konstruktor: wird automatisch beim Erstellen eines Motors aufgerufen und speichert die Werte im Objekt
+    def __init__(self, rover, driver, channel, invert): #Parameter
+        #self ist das Objekt, mit dem die Methode gerade arbeitet
+        #also aus links.stop() -> Motor.stop(links)
+        #_ ist eine Konvention also "pls nicht anfassen, nur für intern gedacht"
+        self._rover = rover #der rover der für speed() usw. gebraucht wird
+        self._driver = driver #der driver an welchen der Motor angeschlossen ist
+        self._channel = channel #welcher Anschluss auf dem Board (0/1)
+        self.invert = invert #ob die Drehung invertiert ist
+        self.address = driver.address #die Adresse des Drivers(I2C)
+        self.terminal = ("J1", "J5")[channel] #Tupel mit Index (unveränderliche Liste)
+        #channel 0: J1 und channel 1: J5, also Name der Klemme am Board
 
     def speed(self, value, seconds=None):
         """Tempo -100..100 (negativ = rueckwaerts). Andere Motoren bleiben, wie sie sind."""
+        #Rechnet die Geschwindigkeit des Motors aus + speichern
         self._driver.speeds[self._channel] = self._rover._scale(value, self.invert)
-        self._driver.apply()
-        if seconds is not None:
+        self._driver.apply() #schickt den Wert dem Driver
+
+        #Wenn seconds angegeben, dann so lange warten, dann stoppen
+        #Sonst lauf weiter bis stop() aufgerufen wird
+        if seconds is not None: 
             time.sleep(seconds)
             self.stop()
 
-    def stop(self):
+    def stop(self): #Stoppt den ausgewählten Motor
         self._driver.speeds[self._channel] = 0
         self._driver.apply()
-
+    #Bestimmt was beim print(motor) angezeigt wird. Die Adresse + Klemme. 
+    # #04x ist Hexadezimalzahl (Formatangabe) mit 0x davor und 4 Stellen lang (z.B 0x0f)
     def __repr__(self):
         return f"Motor({self.address:#04x}, {self.terminal})"
 
